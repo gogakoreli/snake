@@ -133,6 +133,11 @@ void SnakeMap::redraw(void)
     update_snake_food(false);
     map_array[snake_food.first][snake_food.second] = SNAKE_FOOD_CHAR;
 
+    if (this->snake->cheating_enabled)
+    {
+      insert_best_path(find_best_path());
+    }
+
     for (int i = 0; i < MAP_HEIGHT; i++)
     {
         for (int j = 0; j < MAP_WIDTH; j++)

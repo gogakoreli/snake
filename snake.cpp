@@ -13,12 +13,20 @@ void *input_thread_work(void *arg)
     struct Snake *snake = (struct Snake *)arg;
     while (true)
     {
-        enum Direction direction = get_input();
-        snake->update_next_direction(direction);
+        Input input = get_input();
+        if (input.type == INPUT_COMMAND)
+        {
+            if (input.cmd == TOGGLE_CHEATING)
+            {
+                snake->cheating_enabled = !snake->cheating_enabled;
+            }
+        } else {
+          snake->update_next_direction(input.direction);
+        }
     }
 }
 
-Snake::Snake(void)
+Snake::Snake(void) : cheating_enabled(false)
 {
     direction = East;
     next_direction = direction;

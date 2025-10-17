@@ -10,9 +10,26 @@ enum Direction {
     South = 3
 };
 
+enum Command {
+  TOGGLE_CHEATING = 0,
+};
+
+enum InputType {
+  INPUT_DIRECTION,
+  INPUT_COMMAND
+};
+
+struct Input {
+  InputType type;
+  union {
+    Direction direction;
+    Command cmd;
+  };
+};
+
 void input_init(void);
 void input_enter_off(void);
 void input_enter_on(void);
-enum Direction get_input(void);
+Input get_input(void);
 
 #endif

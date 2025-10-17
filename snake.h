@@ -25,6 +25,7 @@ public:
   bool food_eaten;
   bool is_dead;
   int length;
+  bool cheating_enabled;
 
 private:
   pthread_t input_thread;

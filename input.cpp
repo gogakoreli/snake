@@ -23,26 +23,39 @@ void input_enter_on()
     tcsetattr(STDIN_FILENO, TCSANOW, &t);
 }
 
-enum Direction get_input()
+Input get_input()
 {
-    enum Direction result = East;
+    Input result;
+    result.type = INPUT_DIRECTION;
+    result.direction = East;
+
     char user_input = getchar();
     switch (user_input)
     {
     case 'a':
-        result = West;
+        result.type = INPUT_DIRECTION;
+        result.direction = West;
         break;
     case 'w':
-        result = North;
+        result.type = INPUT_DIRECTION;
+        result.direction = North;
         break;
     case 'd':
-        result = East;
+        result.type = INPUT_DIRECTION;
+        result.direction = East;
         break;
     case 's':
-        result = South;
+        result.type = INPUT_DIRECTION;
+        result.direction = South;
+        break;
+        // user pressed enter to toggle cheating
+      case 'h':
+        result.type = INPUT_COMMAND;
+        result.cmd = TOGGLE_CHEATING;
         break;
     default:
-        result = Error;
+        result.type = INPUT_DIRECTION;
+        result.direction = Error;
         cout << "Incorrect button clicked(" << user_input << ")" << endl;
         break;
     }
